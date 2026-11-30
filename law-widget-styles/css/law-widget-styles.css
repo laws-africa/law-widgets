@@ -773,6 +773,35 @@
   font-style: normal;
   font-weight: bold;
 }
+.akoma-ntoso .akn-fillIn-container {
+  overflow: hidden;
+  position: relative;
+}
+.akoma-ntoso .akn-fillIn--fixed,
+.akoma-ntoso .akn-fillIn--line {
+  display: inline-block;
+  height: 0.85em;
+  vertical-align: baseline;
+}
+.akoma-ntoso .akn-fillIn--fixed {
+  border-bottom: 1px dotted currentColor;
+}
+.akoma-ntoso .akn-fillIn--line {
+  width: 2em;
+  max-width: 100%;
+}
+.akoma-ntoso .akn-fillIn--line::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  margin-top: 0.85em;
+  border-bottom: 1px dotted currentColor;
+}
+.akoma-ntoso .akn-fillIn--content.akn-fillIn--sized {
+  display: inline-block;
+  vertical-align: top;
+  text-indent: 0;
+}
 .akoma-ntoso .akn-br {
   display: block;
 }

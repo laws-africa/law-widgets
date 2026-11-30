@@ -1,6 +1,71 @@
 @use "sass:math";
 
 @mixin inlines {
+  // Indigo's HTML transform adds these structural classes to .akn-fillIn
+  // spans: --fixed for an empty field with a supported width or a safe 2em
+  // fallback, --line for an empty field ending its owning line, and --content
+  // for a field containing text or nested markup.
+  // The source width is retained as data-width; a supported width is applied
+  // through CSS width in the inline style. Raw metadata never sizes the span.
+  // --sized marks content with a validated, nonempty width; raw metadata such
+  // as a whitespace-only width must not change the content's inline layout.
+  //
+  // A --line field works with its nearest .akn-fillIn-container: the field
+  // reserves writing space in the text flow, while its ::after draws a longer
+  // dotted rule that the container clips at the available right edge.
+  // The transform marks only containers owning these flexible blanks: usually
+  // a paragraph, or a declared-width --content field containing nested blanks.
+  // Unmarked paragraphs keep their ordinary overflow and inline wrapping.
+  .akn-fillIn-container {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .akn-fillIn--fixed,
+  .akn-fillIn--line {
+    display: inline-block;
+    height: .85em;
+    vertical-align: baseline;
+  }
+
+  // A fixed blank draws its own border across the explicit or fallback width;
+  // it needs no clipping container and can have ordinary text on either side.
+  .akn-fillIn--fixed {
+    border-bottom: 1px dotted currentColor;
+  }
+
+  // Reserve at least 2em after the label, allowing the blank to wrap onto the
+  // next line when needed. Clamp that reservation in containers narrower than
+  // 2em. The actual dotted rule extends beyond this small inline box below.
+  // The transform requires a flexible blank to end its paragraph or BR line.
+  .akn-fillIn--line {
+    width: 2em;
+    max-width: 100%;
+
+    &::after {
+      content: "";
+      position: absolute;
+      // With no explicit offsets, the rule starts at the field's position on
+      // the final wrapped label line. Its width is the clipping container's
+      // width, so it reaches at least the right edge; overflow:hidden cuts
+      // off the excess. Using the local container rather than the viewport
+      // also handles padded/nested cells and horizontally scrolled wide tables.
+      width: 100%;
+      margin-top: .85em;
+      border-bottom: 1px dotted currentColor;
+    }
+  }
+
+  // A content field adds no dots of its own and stays inline without a width.
+  // A declared width makes a wrapping inline box. If it owns nested --line
+  // blanks, it also receives .akn-fillIn-container and bounds their rules;
+  // without a declared width, nested blanks use the surrounding paragraph.
+  .akn-fillIn--content.akn-fillIn--sized {
+    display: inline-block;
+    vertical-align: top;
+    text-indent: 0;
+  }
+
   .akn-br {
     display: block;
   }
