@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.4.0 (2026-11-30)
+
+**Note:** Version bump only for package @lawsafrica/law-widgets-vue
+
+
+
+
+
 ## <small>2.3.3 (2026-11-25)</small>
 
 **Note:** Version bump only for package @lawsafrica/law-widgets-vue
