@@ -230,3 +230,43 @@ cell removes cell padding and retains borders.
 
 Build styles with `npm run build`. Run the focused browser checks with
 `PUPPETEER_EXECUTABLE_PATH=/path/to/chrome npx jest tests/formatting.test.js --runInBand`.
+
+
+## Printed form fields
+
+The shared Indigo HTML transform supplies the following structural classes for
+AKN `fillIn` elements. These are generated display markup, not editor classes
+that should be stored in XML.
+
+```html
+<span class="akn-p akn-fillIn-container">
+  Name <span class="akn-fillIn akn-fillIn--line" role="img" aria-label="Blank field"></span>
+</span>
+<span class="akn-p">
+  Date <span class="akn-fillIn akn-fillIn--fixed" data-width="6em" style="width:6em" role="img" aria-label="Blank field"></span>
+</span>
+<span class="akn-p">
+  Value <span class="akn-fillIn akn-fillIn--content akn-fillIn--sized" data-width="8em" style="width:8em">Authored text</span>
+</span>
+```
+
+An empty field without a width draws dots to its current paragraph's right edge,
+including in padded or horizontally scrolled table cells. It reserves at least
+2em after the label; labels wrap normally. `akn-fillIn-container` clips only the
+generated rule at that local boundary. Explicit-width blanks stay inline and
+keep their declared width. Nonempty fields retain their content with no added
+dots; declared widths create wrapping inline boxes. Nested empty fields still
+render blanks, using the declared-width field as their boundary when present.
+
+`data-width` preserves the source attribute; CSS `width` performs the layout.
+The generated `akn-fillIn--sized` modifier makes content a wrapping inline box
+only when its width is validated and nonempty. Raw metadata, including a
+whitespace-only width, does not decide the display mode.
+The updated Indigo transform ignores unsupported widths for layout and uses a
+fixed 2em blank for empty fields outside a supported line end. Those cases are
+reported by Indigo's shared fill-in linter, so rendering continues and editors
+can correct the markup. These styles alone do not implement editor round trips or
+interactive form filling. Unmarked paragraphs and literal dots are unchanged.
+
+Run field and table regressions with
+`PUPPETEER_EXECUTABLE_PATH=/path/to/chrome npx jest tests/fill-in.test.js tests/formatting.test.js --runInBand`.
