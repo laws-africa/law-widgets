@@ -123,6 +123,17 @@
     }
   }
 
+  // A line-ending field's dotted rule is positioned against its line owner.
+  // Keep that anchor when highlighting structure; its label stays inside the
+  // owner too, since the owner's overflow clips labels above the line.
+  .akn-fillIn--line {
+    position: static;
+
+    &:hover::before {
+      top: 0;
+    }
+  }
+
   .akn-abbr {
     &:hover::before {
       content: "#{to-upper-case(map-get($akn-element-names, 'abbr'))} - "attr(title);

@@ -8,3 +8,7 @@
   @include show-structure-subflow;
   @include show-structure-doc-container;
 }
+
+.akoma-ntoso.show-structure-inline {
+  @include show-structure-inline;
+}
