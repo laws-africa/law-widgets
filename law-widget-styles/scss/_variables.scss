@@ -71,7 +71,7 @@ $akn-elements-doc-container: (
 );
 
 // AKN inline elements
-$akn-elements-inline: ("abbr", "remark");
+$akn-elements-inline: ("abbr", "remark", "fillIn");
 
 // AKN subflow elements
 $akn-elements-subflow: ("authorialNote", "embeddedStructure");
@@ -98,6 +98,7 @@ $akn-element-names: (
   "declarationOfVote": "declarationOfVote",
   "division": "division",
   "embeddedStructure": "quote",
+  "fillIn": "fillIn",
   "hcontainer": "hcontainer",
   "indent": "indent",
   "intro": "intro",
