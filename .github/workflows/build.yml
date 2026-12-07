@@ -12,12 +12,12 @@ jobs:
     concurrency: la-web-components
     steps:
       - name: git-checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           # use a token that has admin perms to bypass direct commits to main
           token: ${{ secrets.LA_ACTIONS_TOKEN }}
 
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
 
