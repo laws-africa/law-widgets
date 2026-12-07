@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.5.0 (2026-12-07)
+
+* Style resolved table cell borders ([#290](https://github.com/laws-africa/law-widgets/pull/290))
+
+
+
+
+
 ## 2.4.0 (2026-11-30)
 
 * Style printed fillIn fields and nested blanks 3d88107
