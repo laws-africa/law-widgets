@@ -903,6 +903,52 @@
 .akoma-ntoso table tbody + tbody {
   border-top: 2px solid #ddd;
 }
+.akoma-ntoso table.akn-render-cell-borders {
+  border-collapse: collapse !important;
+}
+.akoma-ntoso table.akn-render-cell-borders,
+.akoma-ntoso table.akn-render-cell-borders > colgroup,
+.akoma-ntoso table.akn-render-cell-borders > colgroup > col,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot, tr),
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr {
+  border: none !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td),
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+  border: none !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-top-solid,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-top-solid {
+  border-top: 1px solid var(--akn-table-border-colour, #ddd) !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-top-hidden,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-top-hidden {
+  border-top: hidden !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-right-solid,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-right-solid {
+  border-right: 1px solid var(--akn-table-border-colour, #ddd) !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-right-hidden,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-right-hidden {
+  border-right: hidden !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-bottom-solid,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-bottom-solid {
+  border-bottom: 1px solid var(--akn-table-border-colour, #ddd) !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-bottom-hidden,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-bottom-hidden {
+  border-bottom: hidden !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-left-solid,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-left-solid {
+  border-left: 1px solid var(--akn-table-border-colour, #ddd) !important;
+}
+.akoma-ntoso table.akn-render-cell-borders > tr > :is(th, td).akn-render-border-left-hidden,
+.akoma-ntoso table.akn-render-cell-borders > :is(thead, tbody, tfoot) > tr > :is(th, td).akn-render-border-left-hidden {
+  border-left: hidden !important;
+}
 .akoma-ntoso .akn--text-left {
   text-align: left;
   --akn-table-text-align: left;
