@@ -64,4 +64,34 @@
       border-top: $akn-table-border-width * 2 solid $akn-table-border-colour;
     }
   }
+
+  // The renderer resolves authored border classes into a collapsed grid.
+  // Reset the default grid for this table only. A hidden side masks the facing
+  // border when a spanning cell needs to leave a gap along part of its side.
+  table.akn-render-cell-borders {
+    border-collapse: collapse !important;
+
+    &,
+    > colgroup,
+    > colgroup > col,
+    > :is(thead, tbody, tfoot, tr),
+    > :is(thead, tbody, tfoot) > tr {
+      border: none !important;
+    }
+
+    > tr > :is(th, td),
+    > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+      border: none !important;
+
+      @each $side in top, right, bottom, left {
+        &.akn-render-border-#{$side}-solid {
+          border-#{$side}: $akn-table-border-width solid var(--akn-table-border-colour, #{$akn-table-border-colour}) !important;
+        }
+
+        &.akn-render-border-#{$side}-hidden {
+          border-#{$side}: hidden !important;
+        }
+      }
+    }
+  }
 }
