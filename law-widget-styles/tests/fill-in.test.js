@@ -115,3 +115,32 @@ test('a fallback blank preserves following text and uses a fixed 2em border', as
   });
   expect(result).toEqual({width: 32, border: 'dotted', overflow: 'visible', text: 'Before  After', metadata: 'bad'});
 });
+
+test('structure labels preserve field widths and the full-line dot anchor', async () => {
+  await page.addStyleTag({content: fs.readFileSync(path.join(__dirname, 'structure.css'), 'utf8')});
+  const before = await page.$eval('#short', p => getComputedStyle(p.querySelector('.akn-fillIn'), '::after').width);
+  for (const mode of ['show-structure', 'show-structure-inline']) {
+    await page.$eval('.akoma-ntoso', (el, mode) => { el.className = `akoma-ntoso ${mode}`; }, mode);
+    for (const id of ['short', 'fixed', 'filled']) {
+      await page.hover(`#${id} .akn-fillIn`);
+      const result = await page.$eval(`#${id} .akn-fillIn`, el => ({
+        label: getComputedStyle(el, '::before').content,
+        colour: getComputedStyle(el).backgroundColor,
+        width: el.getBoundingClientRect().width,
+        dots: getComputedStyle(el, '::after').width,
+        border: getComputedStyle(el, '::after').borderBottomStyle
+      }));
+      expect(result.label).toBe('"fillIn"');
+      expect(result.colour).not.toBe('rgba(0, 0, 0, 0)');
+      if (id === 'short') {
+        expect(result.dots).toBe(before);
+        expect(parseFloat(result.dots)).toBe(300);
+        expect(result.border).toBe('dotted');
+      } else {
+        expect(result.width).toBe(id === 'fixed' ? 96 : 128);
+      }
+    }
+  }
+  await page.$eval('.akoma-ntoso', el => { el.className = 'akoma-ntoso'; });
+  expect(await page.$eval('#filled .akn-fillIn', el => getComputedStyle(el, '::before').content)).toBe('none');
+});
