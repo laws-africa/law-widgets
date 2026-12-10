@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.5.1 (2026-12-10)
+
+* Show fill-in fields in structure mode without changing dotted-line layout ([#289](https://github.com/laws-africa/law-widgets/pull/289)).
+
 ## 2.5.0 (2026-12-07)
 
 * Style resolved table cell borders ([d100e8f](https://github.com/laws-africa/law-widgets/commit/d100e8f))
